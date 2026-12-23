@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>DEAD WORLD RECLAIMED</title>
+<style>
+html{font-size:clamp(15px,1.9vh,30px)}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#120e0a;color:#efe6d2;font-family:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif}
+main{width:min(26rem,88vw)}h1{font-size:3rem;line-height:1;margin:0 0 1rem}p{line-height:1.4}form{display:flex;gap:.5rem}
+input,button{font:inherit;font-size:1.1rem;border-radius:3px;padding:.55rem .8rem}input{flex:1;min-width:0;background:#1d1711;color:inherit;border:1px solid #5b4a38}button{background:#9a5426;color:#fff;border:1px solid #d08445;cursor:pointer}button:disabled{opacity:.5}
+#m{color:#eeb04a;min-height:1.5em}small{color:#a89c86}
+</style>
+</head>
+<body>
+<main><h1>DEAD WORLD<br>RECLAIMED</h1><p>Testversion. Bitte das Passwort eingeben, das ihr mit dem Link bekommen habt.</p>
+<form id="f"><input id="p" type="password" autocomplete="current-password" aria-label="Passwort" autofocus><button id="b">Spielen</button></form><p id="m" role="status"></p><small>Läuft am PC mit Maus und Tastatur, am besten in Chrome. Euer Spielstand bleibt in diesem Browser.</small></main>
+<script>
+(() => {
+  const DATEI = 'spiel-2f72210a6b98.bin', RUNDEN = 600000, $ = i => document.getElementById(i), KEY = 'dead-world-zugang', sag = t => { $('m').textContent = t; };
+  const merk = { get() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }, set(v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) { /* ohne Speicher jedes Mal eingeben */ } } };
+  async function auf(pw, still) {
+    $('b').disabled = true; sag('Das Spiel wird geladen …'); let roh, html;
+    try { const r = await fetch(DATEI); if (!r.ok) throw Error(r.status); roh = new Uint8Array(await r.arrayBuffer()); } catch (e) { $('b').disabled = false; return sag('Laden hat nicht geklappt. Bitte die Seite neu laden.'); }
+    try {
+      const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']), bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: roh.slice(8, 16), iterations: RUNDEN }, k, 384));
+      const aes = await crypto.subtle.importKey('raw', bits.slice(0, 32), 'AES-CBC', false, ['decrypt']), zip = await crypto.subtle.decrypt({ name: 'AES-CBC', iv: bits.slice(32) }, aes, roh.slice(16));
+      html = await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); if (!html.startsWith('<!doctype html>')) throw Error('inhalt');
+    } catch (e) { $('b').disabled = false; merk.set(''); sag(still ? 'Das Passwort hat sich geändert. Bitte neu eingeben.' : 'Das Passwort stimmt nicht.'); $('p').select(); return; }
+    merk.set(pw); document.open(); document.write(html); document.close();
+  }
+  if (!window.crypto || !crypto.subtle || !window.DecompressionStream) return sag('Dieser Browser ist zu alt. Bitte ein aktuelles Chrome, Edge oder Firefox benutzen.');
+  $('f').addEventListener('submit', e => { e.preventDefault(); const v = $('p').value.trim(); if (v) auf(v, false); }); if (merk.get()) auf(merk.get(), true);
+})();
+</script>
+</body>
+</html>

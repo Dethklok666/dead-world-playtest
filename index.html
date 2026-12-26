@@ -7,15 +7,15 @@
 html{font-size:clamp(15px,1.9vh,30px)}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#120e0a;color:#efe6d2;font-family:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif}
 main{width:min(26rem,88vw)}h1{font-size:3rem;line-height:1;margin:0 0 1rem}p{line-height:1.4}form{display:flex;gap:.5rem}
 input,button{font:inherit;font-size:1.1rem;border-radius:3px;padding:.55rem .8rem}input{flex:1;min-width:0;background:#1d1711;color:inherit;border:1px solid #5b4a38}button{background:#9a5426;color:#fff;border:1px solid #d08445;cursor:pointer}button:disabled{opacity:.5}
-#m{color:#eeb04a;min-height:1.5em}small{color:#a89c86}
+a{color:#d9b98c}#m{color:#eeb04a;min-height:1.5em}small{color:#a89c86}
 </style>
 </head>
 <body>
 <main><h1>DEAD WORLD<br>RECLAIMED</h1><p>Testversion. Bitte das Passwort eingeben, das ihr mit dem Link bekommen habt.</p>
-<form id="f"><input id="p" type="password" autocomplete="current-password" aria-label="Passwort" autofocus><button id="b">Spielen</button></form><p id="m" role="status"></p><small>Läuft am PC mit Maus und Tastatur, am besten in Chrome. Euer Spielstand bleibt in diesem Browser.</small></main>
+<form id="f"><input id="p" type="password" autocomplete="current-password" aria-label="Passwort" autofocus><button id="b">Spielen</button></form><p id="m" role="status"></p><small>Läuft am PC mit Maus und Tastatur, am besten in Chrome. Euer Spielstand bleibt in diesem Browser.<br><a href="rechtliches.html">Impressum und Datenschutz</a></small></main>
 <script>
 (() => {
-  const DATEI = 'spiel-02f4d92b49c2.bin', RUNDEN = 600000, $ = i => document.getElementById(i), KEY = 'dead-world-zugang', sag = t => { $('m').textContent = t; };
+  const DATEI = 'spiel-791f91ef0583.bin', RUNDEN = 600000, $ = i => document.getElementById(i), KEY = 'dead-world-zugang', sag = t => { $('m').textContent = t; };
   const merk = { get() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }, set(v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) { /* ohne Speicher jedes Mal eingeben */ } } };
   async function auf(pw, still) {
     $('b').disabled = true; sag('Das Spiel wird geladen …'); let roh, html;

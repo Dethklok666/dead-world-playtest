@@ -15,7 +15,7 @@ a{color:#d9b98c}#m{color:#eeb04a;min-height:1.5em}small{color:#a89c86}
 <form id="f"><input id="p" type="password" autocomplete="current-password" aria-label="Passwort" autofocus><button id="b">Spielen</button></form><p id="m" role="status"></p><small>Läuft am PC mit Maus und Tastatur, am besten in Chrome. Euer Spielstand bleibt in diesem Browser.<br><a href="rechtliches.html">Impressum und Datenschutz</a></small></main>
 <script>
 (() => {
-  const DATEI = 'spiel-059d82dcd9c7.bin', RUNDEN = 600000, $ = i => document.getElementById(i), KEY = 'dead-world-zugang', sag = t => { $('m').textContent = t; };
+  const DATEI = 'spiel-f7982cb86c2d.bin', RUNDEN = 600000, $ = i => document.getElementById(i), KEY = 'dead-world-zugang', sag = t => { $('m').textContent = t; };
   const merk = { get() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }, set(v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) { /* ohne Speicher jedes Mal eingeben */ } } };
   async function auf(pw, still) {
     $('b').disabled = true; sag('Das Spiel wird geladen …'); let roh, html;
